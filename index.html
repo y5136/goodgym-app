@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="GoodGYM Clone - AI 实时姿态检测健身计数助手" />
+  <title>GoodGYM Clone · AI 健身计数</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 启动页 / 加载 -->
+  <div id="loading-screen">
+    <div class="logo">💪</div>
+    <h1>GoodGYM Clone</h1>
+    <p id="loading-text">正在加载 AI 模型...</p>
+    <div class="progress-bar"><div id="progress"></div></div>
+  </div>
+
+  <!-- 主界面 -->
+  <div id="app" class="hidden">
+    <!-- 顶部栏 -->
+    <header class="top-bar">
+      <button id="btn-menu" class="icon-btn" aria-label="菜单">☰</button>
+      <h1 class="title">GoodGYM</h1>
+      <button id="btn-history" class="icon-btn" aria-label="历史">📊</button>
+    </header>
+
+    <!-- 摄像头区域 -->
+    <div class="camera-container">
+      <video id="webcam" autoplay playsinline muted></video>
+      <canvas id="output-canvas"></canvas>
+      <div id="privacy-mask" class="hidden"></div>
+
+      <!-- 实时信息叠加 -->
+      <div class="overlay-info">
+        <div class="count-display">
+          <span id="rep-count">0</span>
+          <small>次</small>
+        </div>
+        <div class="meta">
+          <span id="exercise-name">深蹲</span>
+          <span id="angle-display">—°</span>
+          <span id="stage-display">—</span>
+        </div>
+      </div>
+
+      <!-- 控制按钮 -->
+      <div class="camera-controls">
+        <button id="btn-reset" class="ctrl-btn">重置</button>
+        <button id="btn-start-stop" class="ctrl-btn primary">开始</button>
+        <button id="btn-privacy" class="ctrl-btn">隐私</button>
+      </div>
+    </div>
+
+    <!-- 底部动作选择 -->
+    <div class="exercise-selector">
+      <div class="selector-scroll" id="exercise-list">
+        <!-- 由 JS 动态填充 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 侧边菜单 -->
+  <div id="side-menu" class="side-menu hidden">
+    <div class="menu-header">
+      <h2>设置</h2>
+      <button id="btn-close-menu" class="icon-btn">✕</button>
+    </div>
+    <div class="menu-body">
+      <label class="switch-row">
+        <span>语音播报</span>
+        <input type="checkbox" id="toggle-voice" checked />
+      </label>
+      <label class="switch-row">
+        <span>显示骨骼</span>
+        <input type="checkbox" id="toggle-skeleton" checked />
+      </label>
+      <label class="switch-row">
+        <span>镜像画面</span>
+        <input type="checkbox" id="toggle-mirror" checked />
+      </label>
+      <label class="switch-row">
+        <span>隐私模式（遮脸）</span>
+        <input type="checkbox" id="toggle-privacy" />
+      </label>
+      <div class="menu-section">
+        <h3>今日目标</h3>
+        <input type="number" id="daily-goal" value="50" min="1" max="999" />
+        <span>次</span>
+      </div>
+      <button id="btn-clear-history" class="danger-btn">清空训练记录</button>
+      <p class="version">GoodGYM Clone v1.0 · 本地运行 · 隐私优先</p>
+    </div>
+  </div>
+
+  <!-- 历史记录弹窗 -->
+  <div id="history-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>训练历史</h2>
+        <button id="btn-close-history" class="icon-btn">✕</button>
+      </div>
+      <div id="history-list" class="history-list">
+        <p class="empty">暂无记录</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 遮罩 -->
+  <div id="overlay" class="overlay hidden"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
